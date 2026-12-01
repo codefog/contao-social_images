@@ -14,7 +14,7 @@ namespace Codefog\SocialImagesBundle\EventListener;
 
 use Codefog\SocialImagesBundle\ImageCollector;
 use Contao\ContentModel;
-use Contao\CoreBundle\ServiceAnnotation\Hook;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
 use Contao\Template;
 
 class ContentListener
@@ -26,9 +26,7 @@ class ContentListener
         $this->imageCollector = $imageCollector;
     }
 
-    /**
-     * @Hook("getContentElement")
-     */
+    #[AsHook('getContentElement')]
     public function onGetContentElement(ContentModel $model, string $buffer): string
     {
         switch ($model->type) {
@@ -57,9 +55,7 @@ class ContentListener
         return $buffer;
     }
 
-    /**
-     * @Hook("parseTemplate")
-     */
+    #[AsHook('parseTemplate')]
     public function onParseTemplate(Template $template): void
     {
         if (!str_starts_with($template->getName(), 'gallery_')) {

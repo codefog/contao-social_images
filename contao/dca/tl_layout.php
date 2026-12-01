@@ -7,6 +7,7 @@ PaletteManipulator::create()
     ->addLegend('socialImages_legend', 'image_legend', PaletteManipulator::POSITION_AFTER, true)
     ->addField(['socialImages', 'socialImages_limit', 'socialImages_size', 'socialImages_resize'], 'socialImages_legend', PaletteManipulator::POSITION_APPEND)
     ->applyToPalette('default', 'tl_layout')
+    ->applyToPalette('modern', 'tl_layout')
 ;
 
 // Fields
