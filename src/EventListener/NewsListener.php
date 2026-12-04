@@ -13,7 +13,7 @@ declare(strict_types=1);
 namespace Codefog\SocialImagesBundle\EventListener;
 
 use Codefog\SocialImagesBundle\ImageCollector;
-use Contao\CoreBundle\ServiceAnnotation\Hook;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
 use Contao\Module;
 use Contao\ModuleNewsReader;
 use Contao\Template;
@@ -27,9 +27,7 @@ class NewsListener
         $this->imageCollector = $imageCollector;
     }
 
-    /**
-     * @Hook("parseArticles")
-     */
+    #[AsHook('parseArticles')]
     public function onParseArticles(Template $template, array $data, Module $module): void
     {
         $prepend = $module instanceof ModuleNewsReader;

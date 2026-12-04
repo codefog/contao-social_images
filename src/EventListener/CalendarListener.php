@@ -15,7 +15,7 @@ namespace Codefog\SocialImagesBundle\EventListener;
 use Codefog\SocialImagesBundle\ImageCollector;
 use Contao\CalendarEventsModel;
 use Contao\Config;
-use Contao\CoreBundle\ServiceAnnotation\Hook;
+use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
 use Contao\Input;
 use Contao\Module;
 use Contao\ModuleEventMenu;
@@ -31,9 +31,7 @@ class CalendarListener
         $this->imageCollector = $imageCollector;
     }
 
-    /**
-     * @Hook("getAllEvents")
-     */
+    #[AsHook('getAllEvents')]
     public function onGetAllEvents(array $events, array $calendars, int $start, int $end, Module $module): array
     {
         // Do not add images of events from the event menu
@@ -59,9 +57,7 @@ class CalendarListener
         return $events;
     }
 
-    /**
-     * @Hook("parseTemplate")
-     */
+    #[AsHook('parseTemplate')]
     public function onParseTemplate(Template $template): void
     {
         if (!str_starts_with('mod_eventreader', $template->getName())) {
